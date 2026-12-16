@@ -1,0 +1,105 @@
+site_name: Anomaler
+site_description: Real-time industrial streaming anomaly detection ecosystem with transformer-based sensor replication.
+site_url: https://vladimirghg.github.io/anomaler/
+repo_name: VladimirGHG/Anomaler
+repo_url: https://github.com/VladimirGHG/Anomaler
+edit_uri: edit/main/anomaler-docs/docs/
+copyright: Copyright &copy; 2026 Vladimir Gharagulyan
+
+theme:
+  name: material
+  font:
+    text: Roboto
+    code: Roboto Mono
+  icon:
+    repo: fontawesome/brands/github
+  favicon: assets/anomaler-logo.png
+  logo: assets/anomaler-logo.png
+
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky        # Keeps top tabs visible while scrolling
+    - navigation.sections
+    - navigation.indexes            # Lets a section have its own landing page
+    - navigation.top
+    - navigation.instant            # Faster page loads, no full reload on nav
+    - navigation.tracking           # URL updates to reflect scroll position
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate         # Enables inline annotations in code blocks
+    - content.tabs.link             # Syncs tabbed content selections across page
+    - toc.follow                    # Sidebar TOC auto-scrolls with reading position
+
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/VladimirGHG
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/vladimir-gharagulyan-9b7835219/
+  generator: false                  # Removes "Made with Material for MkDocs" footer line
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.arithmatex:            # Enables LaTeX math rendering
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - admonition
+  - attr_list                       # Lets you add classes/IDs to elements in Markdown
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Prerequisites: getting-started/prerequisites.md
+      - Installation: getting-started/installation.md
+      - Setting Up C++: getting-started/cpp-setup.md
+      - Starting Anomaler: getting-started/starting.md
+  - Project:
+      - Research Question: project/research-question.md
+      - Research Objectives: project/research-objectives.md
+      - Features: project/features.md
+  - Architecture:
+      - Structure: architecture/structure.md

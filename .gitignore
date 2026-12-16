@@ -14,6 +14,8 @@ py_analytics/models_saved/*
 py_analytics/models_saved/
 !py_analytics/models/.gitkeep
 
+anomaler-docs/site/
+
 test.*
 vcpkg/packages/
 vcpkg/buildtrees/
