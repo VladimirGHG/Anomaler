@@ -1,4 +1,4 @@
-# Anomaler
+# Anomaler [![Documentation](https://img.shields.io/badge/docs-online-orange)](https://vladimirghg.github.io/Anomaler/)
 
 ## Overview
 Anomaler is a C++/Python system for streaming structured data to anomaly detection models and catching those anomalies. It supports both training and real-time evaluation, enabling efficient end-to-end anomaly detection across arbitrary data types. Virtual sensor creation is under development, with the aim of evaluating its potential for temporary physical-sensor substitution. The system is designed to be modular, flexible, and compatible with ML pipelines.
