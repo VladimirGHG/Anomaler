@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-time industrial streaming anomaly detection ecosystem with transformer-based sensor replication.">
+        <meta name="description" content="Real-time anomaly detection for industrial sensor streams with virtual sensor analysis.">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/anomaler-logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -547,24 +547,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Starting Anomaler
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -581,75 +563,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#run-the-c-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the C++ side
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Run the C++ side">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#to-initialize-a-single-stream-mentioning-only-the-port-the-frequency-the-data-source-the-data-transmission-mechanism-and-other-features-of-the-initialized-data-stream-is-set-to-their-default-values-mention-any-port-besides-5555-since-it-is-used-by-default-for-the-communication-manager-between-c-and-python" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        To initialize a single stream: mentioning only the port, the frequency, the data source, the data transmission mechanism, and other features of the initialized data stream, is set to their default values. (Mention any port besides 5555, since it is used by default for the communication manager between C++ and Python)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#to-run-instances-mentioned-in-the-yaml-config-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        To run instances mentioned in the YAML config file
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#run-the-python-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the Python side
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -925,64 +838,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#run-the-c-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the C++ side
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Run the C++ side">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#to-initialize-a-single-stream-mentioning-only-the-port-the-frequency-the-data-source-the-data-transmission-mechanism-and-other-features-of-the-initialized-data-stream-is-set-to-their-default-values-mention-any-port-besides-5555-since-it-is-used-by-default-for-the-communication-manager-between-c-and-python" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        To initialize a single stream: mentioning only the port, the frequency, the data source, the data transmission mechanism, and other features of the initialized data stream, is set to their default values. (Mention any port besides 5555, since it is used by default for the communication manager between C++ and Python)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#to-run-instances-mentioned-in-the-yaml-config-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        To run instances mentioned in the YAML config file
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#run-the-python-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the Python side
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -1002,18 +857,23 @@
 
 
 <h1 id="starting-anomaler">Starting Anomaler<a class="headerlink" href="#starting-anomaler" title="Permanent link">&para;</a></h1>
-<p>After having everything set up, you can easily run the clients on the C++ and Python sides using the below-mentioned commands.</p>
-<h2 id="run-the-c-side">Run the C++ side<a class="headerlink" href="#run-the-c-side" title="Permanent link">&para;</a></h2>
-<h3 id="to-initialize-a-single-stream-mentioning-only-the-port-the-frequency-the-data-source-the-data-transmission-mechanism-and-other-features-of-the-initialized-data-stream-is-set-to-their-default-values-mention-any-port-besides-5555-since-it-is-used-by-default-for-the-communication-manager-between-c-and-python">To initialize a single stream: mentioning only the port, the frequency, the data source, the data transmission mechanism, and other features of the initialized data stream, is set to their default values. (Mention any port besides 5555, since it is used by default for the communication manager between C++ and Python)<a class="headerlink" href="#to-initialize-a-single-stream-mentioning-only-the-port-the-frequency-the-data-source-the-data-transmission-mechanism-and-other-features-of-the-initialized-data-stream-is-set-to-their-default-values-mention-any-port-besides-5555-since-it-is-used-by-default-for-the-communication-manager-between-c-and-python" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cpp_/builds/main<span class="w"> </span>stream<span class="w"> </span>--port<span class="w"> </span>XXXX
+<p>Start the Python service from the repository root:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>py_analytics.main
 </span></code></pre></div>
-<h3 id="to-run-instances-mentioned-in-the-yaml-config-file">To run instances mentioned in the YAML config file<a class="headerlink" href="#to-run-instances-mentioned-in-the-yaml-config-file" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cpp_/builds/main<span class="w"> </span>group
+<p>In a second terminal, start a C++ stream. On macOS or Linux:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>cpp_
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>./builds/main<span class="w"> </span>stream<span class="w"> </span>--port<span class="w"> </span><span class="m">5554</span>
 </span></code></pre></div>
-<h2 id="run-the-python-side">Run the Python side<a class="headerlink" href="#run-the-python-side" title="Permanent link">&para;</a></h2>
-<p>There are no configuration specifications on Python's side. Everything needed is sent to Python from C++ by the manager when a data stream is initialized on the C++ side.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>py_analytics.main
+<p>To start streams from <code>config/group_config.yaml</code> instead, run:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./builds/main<span class="w"> </span>group
 </span></code></pre></div>
+<p>On Windows, from <code>cpp_</code>, run:</p>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>builds\main.exe stream --port 5554
+</span></code></pre></div>
+<p>To start configured streams on Windows:</p>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>builds\main.exe group
+</span></code></pre></div>
+<p>The Python manager uses port <code>5555</code> for discovery. Stream and group communication ports are set in the C++ stream options or group configuration.</p>
 
 
 
@@ -1097,12 +957,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
-        <script src="../../javascripts/mathjax.js"></script>
+        <script src="../../javascript/mathjax.js"></script>
       
         <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       

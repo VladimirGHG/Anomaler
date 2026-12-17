@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-time industrial streaming anomaly detection ecosystem with transformer-based sensor replication.">
+        <meta name="description" content="Real-time anomaly detection for industrial sensor streams with virtual sensor analysis.">
       
       
       
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="assets/anomaler-logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -497,34 +497,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Starting Anomaler">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#run-the-c-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the C++ side
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#run-the-python-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the Python side
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1077,34 +1049,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Starting Anomaler">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#run-the-c-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the C++ side
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#run-the-python-side" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run the Python side
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1140,7 +1084,7 @@
 
 <div class="hero">
 <h1 id="anomaler">Anomaler<a class="headerlink" href="#anomaler" title="Permanent link">&para;</a></h1>
-<p>Anomaler is a C++/Python system for streaming structured data to anomaly detection models and catching those anomalies. It supports both training and real-time evaluation, enabling efficient end-to-end anomaly detection across arbitrary data types. The system is designed to be modular, flexible, and compatible with ML pipelines.</p>
+<p>Anomaler is a C++ and Python system for streaming structured data to anomaly detection models. It supports model training and real-time evaluation across configurable data streams.</p>
 <p><a class="md-button md-button--primary" href="getting-started/prerequisites/">Getting Started <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a>
 <a class="md-button" href="https://github.com/VladimirGHG/Anomaler">View on GitHub <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg></span></a></p>
 </div>
@@ -1179,8 +1123,9 @@
 <p>To build and run Anomaler, ensure the following dependencies are installed:</p>
 <h3 id="system-and-build-tools">System and Build Tools<a class="headerlink" href="#system-and-build-tools" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>C++17/20</strong> Compiler: Modern Clang or GCC.</li>
-<li><strong>CMake</strong> (&gt;=3.15) and <strong>Make</strong>, for build orchestration.</li>
+<li><strong>C++17</strong> compiler.</li>
+<li><strong>Make</strong> on macOS.</li>
+<li><strong>vcpkg</strong> for C++ dependencies.</li>
 </ul>
 <h3 id="c-dependencies-vcpkg">C++ Dependencies (vcpkg)<a class="headerlink" href="#c-dependencies-vcpkg" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1192,22 +1137,25 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/VladimirGHG/Anomaler.git
 </span></code></pre></div>
 <h3 id="python">Python<a class="headerlink" href="#python" title="Permanent link">&para;</a></h3>
-<p>Download the required libraries mentioned in <em>requirements.txt</em>, using:
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<p>Anomaler requires Python 3.12 and Poetry. Install the project dependencies from the repository root:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>poetry<span class="w"> </span>env<span class="w"> </span>use<span class="w"> </span><span class="m">3</span>.12
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>poetry<span class="w"> </span>install
 </span></code></pre></div></p>
 <p><a class="md-button" href="getting-started/installation/">Full setup instructions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a></p>
 <h2 id="starting-anomaler">Starting Anomaler<a class="headerlink" href="#starting-anomaler" title="Permanent link">&para;</a></h2>
-<p>After having everything set up, you can easily run the clients on the C++ and Python sides using the below-mentioned commands.</p>
-<h3 id="run-the-c-side">Run the C++ side<a class="headerlink" href="#run-the-c-side" title="Permanent link">&para;</a></h3>
-<p>A default run: by mentioning only the port, the frequency, the data source, the data transmission mechanism, and other features of the initialized data stream, is set to their default values. (Mention any port besides 5555, since it is used by default for communication manager between C++ and Python)
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cpp_/builds/main<span class="w"> </span>stream<span class="w"> </span>--port<span class="w"> </span>XXXX
-</span></code></pre></div></p>
-<h3 id="run-the-python-side">Run the Python side<a class="headerlink" href="#run-the-python-side" title="Permanent link">&para;</a></h3>
-<p>There are no configuration specifications on Python's side. Everything needed is sent to Python from C++ by the manager when a data stream is initialized on the C++ side.
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>py_analytics.main
-</span></code></pre></div></p>
+<p>Start the Python service from the repository root:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>poetry<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>py_analytics.main
+</span></code></pre></div>
+<p>Start the C++ stream in a second terminal. On macOS or Linux:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">cd</span><span class="w"> </span>cpp_
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>./builds/main<span class="w"> </span>stream<span class="w"> </span>--port<span class="w"> </span><span class="m">5554</span>
+</span></code></pre></div>
+<p>On Windows, from <code>cpp_</code>:</p>
+<div class="language-bat highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>builds\main.exe stream --port 5554
+</span></code></pre></div>
+<p>The Python manager uses port <code>5555</code> for discovery. Stream and group communication ports are configured on the C++ side.</p>
 <h2 id="structure">Structure<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
-<p>Anomaler consists of two main parts:</p>
+<p>Anomaler consists of a Python analytics service and a C++ data producer. The <code>config/</code> directory contains group configuration files.</p>
 <table>
 <thead>
 <tr>
@@ -1218,11 +1166,15 @@
 <tbody>
 <tr>
 <td><code>py_analytics/</code></td>
-<td>Where the ML models and everything connected with them are defined.</td>
+<td>Manages streams, anomaly detection strategies, and virtual sensor analysis.</td>
 </tr>
 <tr>
 <td><code>cpp_/</code></td>
-<td>Responsible for data generation, data transformation, and data transfer to the Python side.</td>
+<td>Generates, transforms, and sends data to the Python service.</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td>Defines stream groups and their settings.</td>
 </tr>
 </tbody>
 </table>
@@ -1310,12 +1262,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
-        <script src="javascripts/mathjax.js"></script>
+        <script src="javascript/mathjax.js"></script>
       
         <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       

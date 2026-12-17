@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Real-time industrial streaming anomaly detection ecosystem with transformer-based sensor replication.">
+        <meta name="description" content="Real-time anomaly detection for industrial sensor streams with virtual sensor analysis.">
       
       
       
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/anomaler-logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -838,10 +838,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#note" class="md-nav__link">
+  <a href="#configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Note
+        Configuration
       
     </span>
   </a>
@@ -849,10 +849,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#config" class="md-nav__link">
+  <a href="#python-package" class="md-nav__link">
     <span class="md-ellipsis">
       
-        config
+        Python package
       
     </span>
   </a>
@@ -860,115 +860,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#py_analytics" class="md-nav__link">
+  <a href="#c-application" class="md-nav__link">
     <span class="md-ellipsis">
       
-        py_analytics
+        C++ application
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="py_analytics">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#config_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        config/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        manager/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#models" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        models/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#models_saved" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        models_saved/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#serialization" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        serialization/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#transport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        transport/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#virtual_sensors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        virtual_sensors/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        workers/
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#cpp_" class="md-nav__link">
+  <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        cpp_
+        Data flow
       
     </span>
   </a>
@@ -1018,10 +924,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#note" class="md-nav__link">
+  <a href="#configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Note
+        Configuration
       
     </span>
   </a>
@@ -1029,10 +935,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#config" class="md-nav__link">
+  <a href="#python-package" class="md-nav__link">
     <span class="md-ellipsis">
       
-        config
+        Python package
       
     </span>
   </a>
@@ -1040,115 +946,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#py_analytics" class="md-nav__link">
+  <a href="#c-application" class="md-nav__link">
     <span class="md-ellipsis">
       
-        py_analytics
+        C++ application
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="py_analytics">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#config_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        config/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#manager" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        manager/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#models" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        models/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#models_saved" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        models_saved/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#serialization" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        serialization/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#transport" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        transport/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#virtual_sensors" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        virtual_sensors/
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        workers/
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#cpp_" class="md-nav__link">
+  <a href="#data-flow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        cpp_
+        Data flow
       
     </span>
   </a>
@@ -1176,90 +988,99 @@
 
 
 <h1 id="structure">Structure<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h1>
-<h2 id="note">Note<a class="headerlink" href="#note" title="Permanent link">&para;</a></h2>
-<p>Since in the system the basic River and scikit-learn models are wrapped by the system's classes, to integrate those with the cpp part, those classes are going to be referred to as Strategies throughout this documentation.</p>
-<p>Anomaler consists of three parts:</p>
-<h2 id="config">config<a class="headerlink" href="#config" title="Permanent link">&para;</a></h2>
-<p>The config part, used to define data streams and their groups.</p>
-<ul>
-<li>group_config.yaml is the main configurational file, where the user can define groups and streams. The YAML file will be parsed and all the instances mentioned in it will be initialized.</li>
-</ul>
-<h2 id="py_analytics">py_analytics<a class="headerlink" href="#py_analytics" title="Permanent link">&para;</a></h2>
-<p>The py_analytics part, where the ML models and everything connected with them are defined</p>
-<ul>
-<li>models_saved/ is the folder where the snapshots are saved by default.</li>
-<li>main.py is what needs to be run to connect the Python side to C++. Stream configs, such as communication ports, are sent to the Python manager from C++ via a ZMQ socket.</li>
-<li>anomalytrig.py is a small script used to inject anomalies into the data stream for strategy-testing purposes.</li>
-</ul>
-<h3 id="config_1">config/<a class="headerlink" href="#config_1" title="Permanent link">&para;</a></h3>
-<p>Contains all the config dataclasses for the Python-side abstractions.</p>
-<ul>
-<li>group_config.py is a dataclass, containing all the configs of a specific stream group.</li>
-<li>stream_config.py is a dataclass, containing all the configs of a specific stream.</li>
-<li>worker_context.py is a dataclass, containing all the configs for initializing the worker (Currently it has three attributes: group_id, group_runtime (GroupRuntime instance), stream_config (StreamConfig instance))</li>
-</ul>
-<h3 id="manager">manager/<a class="headerlink" href="#manager" title="Permanent link">&para;</a></h3>
-<p>Contains all the Python-side managers.</p>
-<ul>
-<li>group_runtime.py organizes the work that should be carried out for a stream group. Its crucial attribute is the GroupConfig instance. When a worker is initialized for a data stream within the group, it registers the worker's context. GroupRuntime is also the middle point for creating the Virtual Sensor based on the target sensor of a group. It organizes the data batches to perform PCA and start the creation of the Virtual Sensor.</li>
-<li>manager.py contains the starting manager that runs the RuntimeManager and shuts it down.</li>
-<li>runtime_manager.py contains the RuntimeManager class, which has an active ZMQ Poller for receiving events and autodefines what should be done based on the event socket. It is responsible for registering/initializing streams with their ZMQWorkers and registering groups. It also receives the data batches sent by the ZMQWorkers, serialized via FlatBuffers, and passes them to GroupRuntime instances, so those can carry out PCA for Virtual Sensor creation.</li>
-</ul>
-<h3 id="models">models/<a class="headerlink" href="#models" title="Permanent link">&para;</a></h3>
-<p>The folder containing all the ML strategies (Amodels).</p>
-<ul>
-<li>base.py contains the abstract class that all the strategies (Amodels) of the system must inherit from.</li>
-<li>river_strategy.py is where the online-based HalfSpaceTrees's wrapper RiverStrategy class is located.</li>
-<li>sklearn_strategies/ contains scikit-learn-based strategies.</li>
-<li>isolationforest_strategy.py contains IsolationForestStrategy wrapper class for the scikit-learn's IsolationForest.</li>
-</ul>
-<h3 id="models_saved">models_saved/<a class="headerlink" href="#models_saved" title="Permanent link">&para;</a></h3>
-<p>Contains the saved models in subfolders with strategy names. (The folder and its subfolders are autogenerated by the system)</p>
-<h3 id="serialization">serialization/<a class="headerlink" href="#serialization" title="Permanent link">&para;</a></h3>
-<p>Contains the schemas/ folder where the .fbs file is defined for defining the data structures for FlatBuffers. In generated/python/, the FlatBuffers-generated data structures, based on the .fbs file, are contained.</p>
-<h3 id="transport">transport/<a class="headerlink" href="#transport" title="Permanent link">&para;</a></h3>
-<p>Is where Python-side data transportation means are defined.</p>
-<ul>
-<li>discovery.py contains the discovery socket creation function. The discovery socket is the socket through which new stream configuration and initialization events are sent to the RuntimeManager.</li>
-<li>ZmqTransport/ folder contains ZMQ transportation means via FlatBuffers.</li>
-<li>FlatBuffersSender.py contains the FlatBuffersSender class, used to easily send data batches over a ZMQ socket with FlatBuffers serialization. It has send() and serialize() methods.</li>
-<li>FlatBuffersReceiver.py contains the FlatBuffersReceiver class, used to easily receive data batches. It has receive() and deserialize() methods.</li>
-</ul>
-<h3 id="virtual_sensors">virtual_sensors/<a class="headerlink" href="#virtual_sensors" title="Permanent link">&para;</a></h3>
-<p>Contains the base virtual sensor class script and pre-requisite procedures' scripts, such as PCA. (UNFINISHED)</p>
-<h3 id="workers">workers/<a class="headerlink" href="#workers" title="Permanent link">&para;</a></h3>
-<p>The folder containing everything connected with workers.</p>
-<ul>
-<li>worker.py The worker is initialized by the runtime_manager to wait for packages from the C++ side, initialize strategies, train the model, process the data from C++ to highlight anomalies, perform model snapshot saving/loading, report, log, and provide basic model precision metrics.</li>
-<li>process.py is the entry point for creating the ZMQWorkers and running it. runtime_manager calls the run_model_worker_process function to initialize and run the worker.</li>
-</ul>
-<h2 id="cpp_">cpp_<a class="headerlink" href="#cpp_" title="Permanent link">&para;</a></h2>
-<p>The cpp_ part is responsible for data generation, data transformation, and data transfer to the Python side.</p>
-<ul>
-<li>builds/ is the folder where the builds of the system are stored.</li>
-<li>include/ stores the header files with initial definitions of the classes.</li>
-<li>src/ includes the main source C++ code.</li>
-<li>sources/ folder includes classes for the data sources. These classes interface with a hardware sensor, gathering the data from it, and returning it in the form of a SensorDataPoint object. All of them inherit from the DataSource class that defines all the required methods for the source to work with the rest of the system.</li>
-</ul>
-<p>Users can create their own source classes to connect their sensors to the system, but it is highly recommended to design them so that it inherits from the DataSource class and define all the required methods.</p>
-<ul>
-<li>DriftDecorator.cpp is a source class decorator (wrapper) that is used to add a drift coefficient to test the Amodels' behavior during scenarios when the sensors wear out.</li>
-<li>OutlierSource.cpp generates big (&gt;100) random values. Can be used as a data source for some tests.</li>
-<li>RandomSource.cpp generates random values and, with a chance of 1%, injects an outlier (anomaly).</li>
-<li>SerialSensorSource.cpp is a real data source that receives and formats the numerical data from sensors.</li>
-<li>DataPoints.cpp is an abstraction for sending data from C++ to Python more conveniently. With each new data point from the sensor, a new DataPoint object is created. It has three attributes: value, isAnomaly, and timestamp.</li>
-<li>value: can be any object from DataValue defined in DataTypes.h.</li>
-<li>isAnomaly: Used for testing purposes, for instance, when a person purposefully injects an anomalous value to check the precision of the ML model.</li>
-<li>timestamp: Might be helpful again for testing/logging, and if the system is used in real-world anomaly detection tasks, to identify when an anomaly happened.</li>
-<li>DataSender.cpp is used for sending batches of data to the Python side, to the Amodels.</li>
-<li>DataStream.cpp is used as a connector between DataSource and DataSender, prepares the data for sending, logs it, and removes it from the stream.</li>
-<li>main.cpp is the build file where the possible CLI commands are defined.</li>
-<li>SourceFactory.cpp is the control unit that is used to initialize the work of the data source, based on the command from the CLI.</li>
-<li>unseen_data/ contains csv files with sensor-generated data points that did not reach the Python side due to any issue.</li>
-<li>vcpkg is a package manager for C++ packages. Needed for easy use of the system.</li>
-<li>Makefile is used to build the project on MacOS, by running the <code>make</code> command in the terminal.</li>
-<li>build.bat is used to build the project on Windows, by running <code>build</code> command in the terminal.</li>
-</ul>
+<p>Anomaler contains a C++ data producer and a Python analytics service. The services exchange stream data over ZeroMQ using JSON or FlatBuffers serialization.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
+<p><code>config/group_config.yaml</code> defines stream groups, their sources, communication settings, and virtual sensor settings.</p>
+<h2 id="python-package">Python package<a class="headerlink" href="#python-package" title="Permanent link">&para;</a></h2>
+<p>The <code>py_analytics/</code> package contains the analytics service:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>Starts the Python service.</td>
+</tr>
+<tr>
+<td><code>manager/</code></td>
+<td>Manages stream workers and group runtimes.</td>
+</tr>
+<tr>
+<td><code>workers/</code></td>
+<td>Receives stream data, applies the configured strategy, logs results, and saves model snapshots.</td>
+</tr>
+<tr>
+<td><code>models/</code></td>
+<td>Defines the strategy interface, strategy factory, and River and scikit-learn strategies.</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td>Defines stream, group, and worker configuration types.</td>
+</tr>
+<tr>
+<td><code>transport/</code></td>
+<td>Provides ZeroMQ discovery and FlatBuffers transport helpers.</td>
+</tr>
+<tr>
+<td><code>serialization/schemas/</code></td>
+<td>Contains the FlatBuffers schema.</td>
+</tr>
+<tr>
+<td><code>virtual_sensors/</code></td>
+<td>Contains virtual sensor and sensor relationship analysis.</td>
+</tr>
+<tr>
+<td><code>models_saved/</code></td>
+<td>Default location for saved model snapshots.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c-application">C++ application<a class="headerlink" href="#c-application" title="Permanent link">&para;</a></h2>
+<p>The <code>cpp_/</code> directory contains the data producer and command-line interface:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>include/</code></td>
+<td>C++ headers.</td>
+</tr>
+<tr>
+<td><code>src/</code></td>
+<td>C++ application implementations and entry point.</td>
+</tr>
+<tr>
+<td><code>src/sources/</code></td>
+<td>Random, outlier, drift, and serial sensor sources.</td>
+</tr>
+<tr>
+<td><code>src/streaming/</code></td>
+<td>Stream and manager communication.</td>
+</tr>
+<tr>
+<td><code>src/cli/</code></td>
+<td>Stream command-line configuration.</td>
+</tr>
+<tr>
+<td><code>vcpkg/</code></td>
+<td>C++ dependency manager checkout.</td>
+</tr>
+<tr>
+<td><code>builds/</code></td>
+<td>Output location for the compiled application.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-flow">Data flow<a class="headerlink" href="#data-flow" title="Permanent link">&para;</a></h2>
+<p>The C++ application creates data points, groups them into batches, and sends them to the Python service. Python workers process each stream with its configured anomaly detection strategy. Group runtimes collect selected stream data for virtual sensor analysis.</p>
 
 
 
@@ -1343,12 +1164,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.instant", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
-        <script src="../../javascripts/mathjax.js"></script>
+        <script src="../../javascript/mathjax.js"></script>
       
         <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
