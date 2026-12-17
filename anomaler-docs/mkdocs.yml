@@ -1,5 +1,5 @@
 site_name: Anomaler
-site_description: Real-time industrial streaming anomaly detection ecosystem with transformer-based sensor replication.
+site_description: Real-time anomaly detection for industrial sensor streams with virtual sensor analysis.
 site_url: https://vladimirghg.github.io/anomaler/
 repo_name: VladimirGHG/Anomaler
 repo_url: https://github.com/VladimirGHG/Anomaler
@@ -18,18 +18,18 @@ theme:
 
   features:
     - navigation.tabs
-    - navigation.tabs.sticky        # Keeps top tabs visible while scrolling
+    - navigation.tabs.sticky
     - navigation.sections
-    - navigation.indexes            # Lets a section have its own landing page
+    - navigation.indexes
     - navigation.top
-    - navigation.instant            # Faster page loads, no full reload on nav
-    - navigation.tracking           # URL updates to reflect scroll position
+    - navigation.instant
+    - navigation.tracking
     - search.suggest
     - search.highlight
     - content.code.copy
-    - content.code.annotate         # Enables inline annotations in code blocks
-    - content.tabs.link             # Syncs tabbed content selections across page
-    - toc.follow                    # Sidebar TOC auto-scrolls with reading position
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
 
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -57,7 +57,7 @@ extra:
       link: https://github.com/VladimirGHG
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/vladimir-gharagulyan-9b7835219/
-  generator: false                  # Removes "Made with Material for MkDocs" footer line
+  generator: false 
 
 markdown_extensions:
   - pymdownx.highlight:
@@ -70,13 +70,13 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.details
-  - pymdownx.arithmatex:            # Enables LaTeX math rendering
+  - pymdownx.arithmatex: 
       generic: true
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - admonition
-  - attr_list                       # Lets you add classes/IDs to elements in Markdown
+  - attr_list
   - md_in_html
   - tables
   - footnotes
@@ -84,7 +84,7 @@ markdown_extensions:
       permalink: true
 
 extra_javascript:
-  - javascripts/mathjax.js
+  - javascript/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 plugins:

@@ -11,7 +11,7 @@ from ..config.worker_context import WorkerContext
 from ..models.factory import create_strategy
 from ..model_logger import ModelLogger
 from ..sensor_logger import SensorLogger
-from ..transport.FlatBuffers.FlatBuffersSender import FlatBuffersSender
+from ..transport.flatbuffers.flatbuffers_sender import FlatBuffersSender
 from .buffer_scrap_methods.greedy_read import greedy_read
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -40,9 +40,9 @@ class ZMQWorker:
         group_runtime_sender = context.socket(zmq.PUSH)
         group_runtime_sender.connect(f"tcp://{self.communication_host}:{group_runtime_port}")
 
-        self.flatBuffersSender = None
+        self.flatbuffers_sender = None
         if self._stream_config.source_name in self._group_config.connections:
-            self.flatBuffersSender = FlatBuffersSender(group_runtime_sender)
+            self.flatbuffers_sender = FlatBuffersSender(group_runtime_sender)
 
         self.median = 0
         self.mad = 1 # MAD / Median Absolute Deviation
@@ -128,8 +128,8 @@ class ZMQWorker:
                         for timestamp, value in new_values
                     )
 
-                    if self.flatBuffersSender and len(self.all_new_values) >= self.pca_n_timestamps:
-                        self.flatBuffersSender.send(self._stream_config.source_name, self.all_new_values)
+                    if self.flatbuffers_sender and len(self.all_new_values) >= self.pca_n_timestamps:
+                        self.flatbuffers_sender.send(self._stream_config.source_name, self.all_new_values)
                         self.all_new_values = []
 
                     if self.strategy == None:

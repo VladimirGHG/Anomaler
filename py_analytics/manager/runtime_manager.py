@@ -9,7 +9,7 @@ from .group_runtime import GroupRuntime
 
 from ..config.worker_context import WorkerContext
 from ..workers.process import run_model_worker_process
-from ..transport.FlatBuffers.FlatBuffersReceiver import FlatBuffersReceiver
+from ..transport.flatbuffers.flatbuffers_receiver import FlatBuffersReceiver
 
 class RuntimeManager:
     def __init__(self, discovery_socket):

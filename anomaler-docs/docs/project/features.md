@@ -1,4 +1,4 @@
-# Features (Some are yet prospective)
+# Features
 
 End-to-end support: Anomaler supports the end-to-end cycle of developing an anomaly detection model, from data generation and transformation to model training and evaluation.
 

@@ -1,28 +1,19 @@
 # Prerequisites
 
-To build and run Anomaler, ensure the following dependencies are installed:
+## Python
 
-## System and Build Tools
+- Python 3.12
+- Poetry
 
-- C++17/20 Compiler: Modern Clang or GCC.
-- CMake (>=3.15) and Make, for build orchestration.
+## C++
 
-## C++ Dependencies (vcpkg)
+- C++17 compiler
+- Make on macOS
+- vcpkg for C++ dependencies
 
-- ZeroMQ (cppzmq): For high-throughput, asynchronous data transmission.
-- CLI11: For robust command-line parsing.
-- nlohmann_json: For JSON serialization between C++ and Python.
-
-## Clone the Repo
+## Clone the repository
 
 ```bash
 git clone https://github.com/VladimirGHG/Anomaler.git
-```
-
-## Python
-
-- Download the required libraries mentioned in requirements.txt, using:
-
-```bash
-pip install -r requirements.txt
+cd Anomaler
 ```
