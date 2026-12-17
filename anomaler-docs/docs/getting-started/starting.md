@@ -1,25 +1,34 @@
 # Starting Anomaler
 
-After having everything set up, you can easily run the clients on the C++ and Python sides using the below-mentioned commands.
-
-## Run the C++ side
-
-### To initialize a single stream: mentioning only the port, the frequency, the data source, the data transmission mechanism, and other features of the initialized data stream, is set to their default values. (Mention any port besides 5555, since it is used by default for the communication manager between C++ and Python)
+Start the Python service from the repository root:
 
 ```bash
-cpp_/builds/main stream --port XXXX
+poetry run python -m py_analytics.main
 ```
 
-### To run instances mentioned in the YAML config file
+In a second terminal, start a C++ stream. On macOS or Linux:
 
 ```bash
-cpp_/builds/main group
+cd cpp_
+./builds/main stream --port 5554
 ```
 
-## Run the Python side
-
-There are no configuration specifications on Python's side. Everything needed is sent to Python from C++ by the manager when a data stream is initialized on the C++ side.
+To start streams from `config/group_config.yaml` instead, run:
 
 ```bash
-python -m py_analytics.main
+./builds/main group
 ```
+
+On Windows, from `cpp_`, run:
+
+```bat
+builds\main.exe stream --port 5554
+```
+
+To start configured streams on Windows:
+
+```bat
+builds\main.exe group
+```
+
+The Python manager uses port `5555` for discovery. Stream and group communication ports are set in the C++ stream options or group configuration.

@@ -1,37 +1,25 @@
-# Setting Up C++
+# C++ Setup
 
-- Anomaler uses vcpkg to manage C++ dependencies. Install by running:
+The C++ dependencies are managed with the vcpkg checkout in `cpp_/vcpkg`.
 
-```bash
-vcpkg\vcpkg install zeromq nlohmann-json cppzmq cserialport cli11 yaml-cpp
-```
+## macOS
 
-For MACOS and Windows, after installing the required libraries, the remaining setup part is a bit different. Please find the steps for both of those mentioned below.
-
-## MACOS
-
-- After installing all the needed packages, build the C++ Manager and run CMake while pointing to your vcpkg toolchain file:\
+From the repository root, bootstrap vcpkg, install the dependencies, and build the C++ executable:
 
 ```bash
+cd cpp_
+./vcpkg/bootstrap-vcpkg.sh
+./vcpkg/vcpkg install zeromq nlohmann-json cppzmq cserialport cli11 yaml-cpp
 make
 ```
 
 ## Windows
 
-- After installing all the needed packages, build the C++ Manager, and run the pre-written build.bat:\
+From the repository root, bootstrap vcpkg, install the dependencies, and build the C++ executable:
 
-```bash
-cpp_\build.bat
-```
-
-## Generating the Flatbuffers' script for Python side
-
-- Finally, based on the data structures defined in th .fbs file, the Python script for those should be generated. Locate the downloaded tools/flatbuffers/flatc compiler in the vcpkg/ and run the command:
-
-```bash
-./path/to/flatc \
-  --python \
-  --gen-object-api \
-  -o ../py_analytics/serialization/generated/python \
-  ../py_analytics/serialization/schemas/telemetry.fbs
+```bat
+cd cpp_
+vcpkg\bootstrap-vcpkg.bat
+vcpkg\vcpkg.exe install zeromq nlohmann-json cppzmq cserialport cli11 yaml-cpp
+build.bat
 ```

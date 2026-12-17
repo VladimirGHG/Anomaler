@@ -50,44 +50,20 @@ For MACOS and Windows, after installing the required libraries, the remaining se
 
 ## Structure
 
-### Note
-*Since in the system the basic River and SKlearn models are wrapped by the system's classes, to integrate those with the cpp part, those classes are going to be referred to as 'Amodels' throughout this documentation.*
+Anomaler has a C++ data producer and a Python analytics service. They communicate over ZeroMQ, with JSON or FlatBuffers serialization.
 
-Anomaler consists of two main parts: 
-* The *py_analytics* part, where the ML models and everything connected with them are defined
-  * *models_saved/* is the folder where the snapshots are saved by default.
-  
-  * *main.py* is what needs to be run to connect the Python side to Cpp. The manager starts tracking a specific port for CLI messages to start a ZMQWorker with specific settings.
-  * *anomalytrig.py* a small script used to inject anomalies into the data stream, for Amodel-testing purposes.
-  * *worker.py* is the worker that is initialized by the manager to wait for packages from the C++ side and perform model snapshots' saving     and loading, as well as report, log, and provide basic model precision metrics.
-  * *models/* is the folder containing all the ML strategies (Amodels).
-      * *base.py* contains the abstract class that all the strategies (Amodels) of the system must inherit from.
-      * *river_strategy.py*  is where the online-based *HalfSpaceTrees*'s wrapper *RiverStrategy* class is located.
-      * *sklearn_strategies/* contains scikit-learn-based strategies. 
-          * *isolationforest_strategy.py* contains *IsolationForestStrategy* wrapper class for the scikit-learn's *IsolationForest*.
+The main Python components are:
 
-* The *cpp_* part, which is responsible for data generation, data transformation, and data transfer to the Python side.
-  * *builds/* is the folder where the builds of the system are stored.
-  * *include/* stores the header files with initial definitions of the classes.
-  * *src/* includes the main source C++ code.
-  
-    * *sources/* folder includes classes for the data sources. These classes interface with a hardware sensor, gathering the data from it,       and returning it in the form of a *SensorDataPoint* object. All of them inherit from the *DataSource* class that defines all the            required methods for the source to work with the rest of the system. Users can create their own source classes to connect their             sensors to the system, but it is highly recommended to design them so that it inherits from the *DataSource* class and define all the       required methods.
-    
-      * *DriftDecorator.cpp* is a source class decorator (wrapper) that is used to add a drift coefficient to test the Amodels' behavior           during the scenarios when the sensors wear out.
-      * *OutlierSource.cpp* generates big (>100) random values. Can be used as a data source for some tests.
-      * *RandomSource.cpp* generates random values and, with a chance of 1%, injects an outlier (anomaly).
-      * *SerialSensorSource.cpp* is a real data source that receives and formats the numerical data from sensors.
-  
-    * *DataPoints.cpp* is an abstraction for sending data from C++ to Python more conveniently. With each new data point from the sensor, a        new *DataPoint* object is created. It has three attributes: value, isAnomaly, and timestamp.
-      * value: can be any object from *DataValue* defined in *DataTypes.h*.
-      * isAnomaly: Used for testing purposes, for instance, when a person purposefully injects an anomalous value to check the                     precision of the ML model.
-      * timestamp: Might be helpful again for testing/logging, and if the system is used in real-world anomaly detection tasks, to identify        when an anomaly happened.
-    * *DataSender.cpp* is used for sending batches of data to the Python side, to the Amodels.
-    * *DataStream.cpp* is used as a connector between *DataSource* and *DataSender*, prepares the data for sending, logs it, and removes it        from the stream.
-    * *main.cpp* is the build file where the possible CLI commands are defined.
-    * *SourceFactory.cpp* is the control unit that is used to initialize the work of the data source, based on the command from the CLI.
-  * *vcpkg* is a package manager for C++ packages. Needed for easy use of the system.
-  * *Makefile* is used for easily building the build by running just the make command in the terminal.
+* `py_analytics/main.py` starts the Python service.
+* `py_analytics/manager/` manages stream and group runtimes.
+* `py_analytics/workers/` receives stream data and runs the configured model strategy.
+* `py_analytics/models/` contains the strategy interface, factory, and River and scikit-learn implementations.
+* `py_analytics/config/` contains stream, group, and worker configuration types.
+* `py_analytics/transport/` contains transport helpers. FlatBuffers schemas are in `py_analytics/serialization/schemas/`.
+* `py_analytics/virtual_sensors/` contains sensor relationship analysis and virtual sensor logic.
+* `py_analytics/models_saved/` is the default location for model snapshots.
+
+The `cpp_/` directory contains the C++ producer. Public headers are in `cpp_/include/`, implementations are in `cpp_/src/`, and source adapters are in `cpp_/src/sources/`. The C++ CLI configures streams and their data sources.
     
 ## Starting Anomaler
 After having everything set up, you can easily run the clients on the C++ and Python sides using the below-mentioned commands.

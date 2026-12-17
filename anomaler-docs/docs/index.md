@@ -2,7 +2,7 @@
 
 # Anomaler
 
-Anomaler is a C++/Python system for streaming structured data to anomaly detection models and catching those anomalies. It supports both training and real-time evaluation, enabling efficient end-to-end anomaly detection across arbitrary data types. The system is designed to be modular, flexible, and compatible with ML pipelines.
+Anomaler is a C++ and Python system for streaming structured data to anomaly detection models. It supports model training and real-time evaluation across configurable data streams.
 
 [Getting Started :material-arrow-right:](getting-started/prerequisites.md){ .md-button .md-button--primary }
 [View on GitHub :fontawesome-brands-github:](https://github.com/VladimirGHG/Anomaler){ .md-button }
@@ -52,8 +52,9 @@ Anomaler is a C++/Python system for streaming structured data to anomaly detecti
 To build and run Anomaler, ensure the following dependencies are installed:
 
 ### System and Build Tools
-* **C++17/20** Compiler: Modern Clang or GCC.
-* **CMake** (>=3.15) and **Make**, for build orchestration.
+* **C++17** compiler.
+* **Make** on macOS.
+* **vcpkg** for C++ dependencies.
 
 ### C++ Dependencies (vcpkg)
 * **ZeroMQ** (cppzmq): For high-throughput, asynchronous data transmission.
@@ -66,36 +67,46 @@ git clone https://github.com/VladimirGHG/Anomaler.git
 ```
 
 ### Python
-Download the required libraries mentioned in *requirements.txt*, using:
+
+Anomaler requires Python 3.12 and Poetry. Install the project dependencies from the repository root:
 ```bash
-pip install -r requirements.txt
+poetry env use 3.12
+poetry install
 ```
 
 [Full setup instructions :material-arrow-right:](getting-started/installation.md){ .md-button }
 
 ## Starting Anomaler
 
-After having everything set up, you can easily run the clients on the C++ and Python sides using the below-mentioned commands.
+Start the Python service from the repository root:
 
-### Run the C++ side
-A default run: by mentioning only the port, the frequency, the data source, the data transmission mechanism, and other features of the initialized data stream, is set to their default values. (Mention any port besides 5555, since it is used by default for communication manager between C++ and Python)
 ```bash
-cpp_/builds/main stream --port XXXX
+poetry run python -m py_analytics.main
 ```
 
-### Run the Python side
-There are no configuration specifications on Python's side. Everything needed is sent to Python from C++ by the manager when a data stream is initialized on the C++ side.
+Start the C++ stream in a second terminal. On macOS or Linux:
+
 ```bash
-python -m py_analytics.main
+cd cpp_
+./builds/main stream --port 5554
 ```
+
+On Windows, from `cpp_`:
+
+```bat
+builds\main.exe stream --port 5554
+```
+
+The Python manager uses port `5555` for discovery. Stream and group communication ports are configured on the C++ side.
 
 ## Structure
 
-Anomaler consists of two main parts:
+Anomaler consists of a Python analytics service and a C++ data producer. The `config/` directory contains group configuration files.
 
 | Component | Description |
 |---|---|
-| `py_analytics/` | Where the ML models and everything connected with them are defined. |
-| `cpp_/` | Responsible for data generation, data transformation, and data transfer to the Python side. |
+| `py_analytics/` | Manages streams, anomaly detection strategies, and virtual sensor analysis. |
+| `cpp_/` | Generates, transforms, and sends data to the Python service. |
+| `config/` | Defines stream groups and their settings. |
 
 [Explore the full structure :material-arrow-right:](architecture/structure.md){ .md-button }
