@@ -26,7 +26,6 @@ class ZMQWorker:
 
         self.communication_host = self._group_config.communication_host
         self.pca_n_timestamps = self._group_config.pca_n_timestamps
-        self._n_timestamps = 0
         self.port = worker_config.stream_config.port
         self.serialization = worker_config.stream_config.serialization
 
@@ -46,15 +45,12 @@ class ZMQWorker:
 
         self.median = 0
         self.mad = 1 # MAD / Median Absolute Deviation
-        self.tp = 0 # True Positives
-        self.fn = 0 # False Negatives
         
         self.load_path = load_path
         self.save_every = save_every
         self.max_snapshots = max_snapshots
 
-        folder = "./py_analytics/models"
-        self.strategy = create_strategy(worker_config.stream_config.strategy, folder)
+        self.strategy = create_strategy(worker_config.stream_config.strategy, MODELS_DIR)
         self.source_logger = SensorLogger(
             worker_config.stream_config.source_name,
             self.strategy.name if self.strategy is not None else None,
@@ -132,37 +128,25 @@ class ZMQWorker:
                         self.flatbuffers_sender.send(self._stream_config.source_name, self.all_new_values)
                         self.all_new_values = []
 
-                    if self.strategy == None:
+                    if self.strategy is None:
                         continue
                     else:
                         if self.strategy.name == "SKlearnIsolatedForest" and self.strategy.data_buffer:
                             self.get_median_mad(self.strategy.data_buffer)
                         
-                        results = []
-                            
-                        # If there are newly received data points process them and report the results.
-                        if new_values:
-                            results = self.strategy.process_batch(self.mad, self.median, new_values)
-                            self.report(results, batch_ids)
+                        results = self.strategy.process_batch(self.mad, self.median, new_values)
+                        self.report(results, batch_ids)
 
                         # If the current model with which the ZMQWorker works does not have a set last_save_time of the model, set it.
                         # Elif last snapshot was made more than SELF.SAVE_EVERY seconds ago, save it.
                         if self.strategy.last_save_time is None:
                             self.strategy.last_save_time = time.time()
-                        elif time.time() - self.strategy.last_save_time > self.save_every: # Save every X seconds 
-                            if self.strategy.model_snapshot >= self.max_snapshots: # Keep only last Y snapshots
-                                self.strategy.model_snapshot = 0
-                                self.strategy.logger.info(
-                                    f"Snapshot limit ({self.max_snapshots}) reached; rotating snapshots"
-                                )
-
-                            os.makedirs(MODELS_DIR, exist_ok=True) # Double check it exists
-                            self.strategy.save_model(os.path.join(MODELS_DIR, self.strategy.name))
-                            self.strategy.last_save_time = time.time()
-                            self.strategy.model_snapshot += 1
-
-                        # if results:
-                        #     self.calculate_precision(results, batch_of_packets, results[-1].get("status"))
+                        elif self.strategy.is_fitted and time.time() - self.strategy.last_save_time > self.save_every:
+                            source_name = SensorLogger._safe_name(self._stream_config.source_name)
+                            self.strategy.save_model(
+                                os.path.join(MODELS_DIR, self.strategy.name, source_name),
+                                max_snapshots=self.max_snapshots,
+                            )
 
     def report(self, results: list[dict], batch_ids: list[int]):
         """Write anomaly events and concise model summaries to their logs."""
@@ -193,20 +177,6 @@ class ZMQWorker:
                 f"Anomalies detected: {len(anomalies)}/{len(results)} points; level={level}"
             )
         
-    def calculate_precision(self, results, data_points, status):
-        """Calculates precision based on the results and any available ground truth."""
-        if status == "WARMUP":
-            return
-        for r, dp in zip(results, data_points[0].get("datapoints")):
-            if r.get("is_anomaly") and dp.get("shouldbeAnomaly"):
-                self.strategy.logger.info(f"True positive: detected {r['val']} as anomaly")
-                self.tp += 1
-            elif not r.get("is_anomaly") and dp.get("shouldbeAnomaly"):
-                self.strategy.logger.warning(f"False negative: missed anomaly {r['val']}")
-                self.fn += 1
-        precision = self.tp / (self.tp + self.fn) if (self.tp + self.fn) > 0 else 0
-        self.strategy.logger.info(f"Recall: {precision:.2f} (TP: {self.tp}, FN: {self.fn})")
-
     def _decode_json(self, raw: bytes):
         s = raw.decode('utf-8')
         packet = json.loads(s)
@@ -234,7 +204,6 @@ class ZMQWorker:
                     break
             
             if not vector_base:
-                # Fallback to looking for anything ending in Length to prevent failure
                 length_methods = [m for m in methods if m.endswith("Length")]
                 if length_methods:
                     vector_base = length_methods[0].replace("Length", "")
@@ -242,14 +211,12 @@ class ZMQWorker:
             if not vector_base:
                 return None
             
-            # Extract bound accessors dynamically based on your compiled .fbs file
             length_func = getattr(batch, f"{vector_base}Length")
             vector_func = getattr(batch, vector_base)
             
             datapoints = []
             num_elements = length_func()
             
-            # Extract raw floats from binary memory sequentially
             for i in range(num_elements):
                 msg = vector_func(i)
                 datapoints.append({

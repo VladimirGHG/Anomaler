@@ -1,47 +1,32 @@
-import joblib
 from pathlib import Path
 
 from .base import Strategy
 from .isolationforest_strategy import IsolationForestStrategy
 from .river_strategy import RiverStrategy
 
-def create_strategy(strategy_name: str, models_path: str) -> Strategy:
-    """
-    Initiates or loads an anomaly detection model, given the name and the folder path of the saved models.
-    
-    Args:
-        strategy_name: str (Currently can be only [SKlearnIsolatedForest, RiverHalfSpaceTrees])
-        models_path: str (Path to the folder with saved, already-existing models)
 
-    Returns:
-        strategy: Strategy (An anomaly detection model object)
-    """
+def create_strategy(strategy_name: str | None, models_path: str | Path) -> Strategy | None:
+    if strategy_name is None or strategy_name == "None":
+        return None
     if strategy_name == "RiverHalfSpaceTrees":
-        strategy = RiverStrategy()
-    elif strategy_name == "SKlearnIsolatedForest":
-        strategy = IsolationForestStrategy()
-    elif strategy_name == "None":
-        strategy = None
-    elif ".pkl" in strategy_name: # If a specific path to a model is given, load the given model.
-        models = get_saved_models(folder_path=models_path)
-        if strategy_name in [str(model) for model in models]:
-            strategy = joblib.load(strategy_name)['model_state']
-            strategy.logger.info(f"--- [LOADED] {joblib.load(strategy_name)['metadata']}")
-        else:
-            raise NameError("--- [ERROR] Please provide a valid path to load an Amodel model")
-    else:
-        raise NameError("--- [ERROR] Please provide a valid Amodel name")
+        return RiverStrategy()
+    if strategy_name == "SKlearnIsolatedForest":
+        return IsolationForestStrategy()
 
-    return strategy
+    model_path = Path(strategy_name)
+    if model_path.suffix.lower() == ".pkl":
+        if not model_path.is_file():
+            candidate = Path(models_path) / model_path
+            if candidate.is_file():
+                model_path = candidate
+            else:
+                matches = list(Path(models_path).rglob(model_path.name))
+                if len(matches) == 1:
+                    model_path = matches[0]
+                elif not matches:
+                    raise FileNotFoundError(f"Saved model not found: {strategy_name}")
+                else:
+                    raise ValueError(f"Saved model name is ambiguous: {model_path.name}")
+        return Strategy.load_model(str(model_path))
 
-def get_saved_models(folder_path: str, extension: str = "*.pkl", get_latest: bool = True):
-    path = Path(folder_path)
-    folder_models = list(path.glob("*"))
-    if not folder_models:
-        return ""
-    
-    saves = []
-    for folder_model in folder_models:
-        saves.extend(list(folder_model.glob(extension)))
-
-    return saves
+    raise ValueError(f"Unsupported strategy: {strategy_name}")
