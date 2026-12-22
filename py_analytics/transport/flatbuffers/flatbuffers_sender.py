@@ -1,8 +1,6 @@
 import flatbuffers
 from datetime import datetime
 
-from py_analytics.serialization.generated.python.Anomaler.Serialization import TelemetryBatch as tb, TelemetryMessage as tm
-
 
 class FlatBuffersSender:
     def __init__(self, zmq_socket):
@@ -15,7 +13,9 @@ class FlatBuffersSender:
 
         self.zmq_socket.send(serialized_bytes)
 
-    def _create_batch(self, source_name: str, datapoints: list[dict]) -> tb.TelemetryBatchT:
+    def _create_batch(self, source_name: str, datapoints: list[dict]):
+        from py_analytics.serialization.generated.python.Anomaler.Serialization import TelemetryBatch as tb, TelemetryMessage as tm
+
         batch = tb.TelemetryBatchT()
         batch.sourceName = source_name
 
@@ -32,7 +32,7 @@ class FlatBuffersSender:
     def _datetime_to_timestamp(timestamp: datetime) -> int:
         return int(timestamp.timestamp() * 1000)
 
-    def serialize(self, telemetry_batch: tb.TelemetryBatchT) -> bytes:
+    def serialize(self, telemetry_batch) -> bytes:
         builder = flatbuffers.Builder(1024)
 
         offset = telemetry_batch.Pack(builder)
