@@ -1,3 +1,4 @@
+from copy import Error
 from fractions import Fraction
 from functools import reduce
 import logging
@@ -60,7 +61,7 @@ class GroupRuntime:
             self.stream_configs[source_name] = context
 
     def handle_worker_batch(self, batch):
-        rel = PearsonCorrelation(self.config)
+        rel = SpearmanCorrelation(self.config)
         self.data_storage.add_source_data(batch["source_name"], batch["datapoints"])
 
         required_sources = list(self.config.connections or [])
@@ -68,7 +69,6 @@ class GroupRuntime:
             return
 
         window_size = max(1, self.config.pca_n_timestamps)
-        # Keep enough history for modest arrival skew, but cap memory usage.
         max_points = window_size * 4
         source_points = self.data_storage.data[batch["source_name"]]
         if len(source_points) > max_points:
@@ -77,32 +77,46 @@ class GroupRuntime:
         if not all(
             source in self.data_storage.data
             for source in required_sources
-        ):
-            return
+        ): return
 
         prepared = rel.prepare(required_sources, self.data_storage)
         aligned_count = min((len(series) for series in prepared.values()), default=0)
         if aligned_count < window_size:
             return
 
+        method = "multivariate"
+
         result = rel.compute(
             data_sources=list(required_sources),
             data_storage=self.data_storage,
-            method="pairwise",
+            method=method,
             prepared_data=prepared,
         )
 
         logger = self._correlation_logger()
-        for (source_a, source_b), metrics in result.items():
+
+        if method == "multivariate":
+            correlation_matrix, p_values = result
             logger.info(
-                "group=%s sources=%s,%s aligned_points=%d pearson_r=%.6f p_value=%.6g",
+                "group=%s sources=%s correlation_matrix=%s aligned_points=%d p_value_matrix=%s",
                 self.group_id,
-                source_a,
-                source_b,
+                ",".join(required_sources),
+                correlation_matrix.tolist(),
                 aligned_count,
-                metrics["correlation"],
-                metrics["p_value"],
+                p_values.tolist(),
             )
+
+        elif method == "pairwise":
+            for (source_a, source_b), metrics in result.items():
+                logger.info(
+                    "group=%s sources=%s,%s pearson_r=%.6f aligned_points=%d p_value=%.6g",
+                    self.group_id,
+                    source_a,
+                    source_b,
+                    aligned_count,
+                    metrics["correlation"],
+                    metrics["p_value"],
+                )
 
         return result
 
@@ -111,8 +125,7 @@ class GroupRuntime:
 
         if source_name not in self.stream_configs:
             raise ValueError(
-                f"Source '{source_name}' is not registered "
-                f"in group '{self.group_id}'."
+                f"Source '{source_name}' is not registered in group '{self.group_id}'."
             )
 
         self.data_storage.add_source_data(source_name, data)

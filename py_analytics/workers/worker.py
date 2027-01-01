@@ -92,7 +92,7 @@ class ZMQWorker:
 
         while True:
             if os.getppid() == 1: break
-            # Check if there is data
+
             if self.receiver.poll(1000):
                 batch_of_packets, status = greedy_read(self.receiver, self.func)
 
