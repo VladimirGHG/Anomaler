@@ -43,30 +43,12 @@ class PearsonCorrelation(RelationshipMeasure):
         if method == "pairwise":
             return self._compute_pairwise(prepared_data)
 
-        elif method == "multivariate":
-            return self._compute_multivariate(prepared_data)
-
-        raise ValueError(f"Unknown correlation method: {method}")
+        raise ValueError(f"Unknown correlation method for Pearson Correlation: {method}")
 
     def _compute_pairwise(self, data: dict[str, StreamSeries]):
         results = {}
-        
         for (source_a, series_a), (source_b, series_b) in combinations(data.items(), 2):
             correlation, p_value = pearsonr(series_a.values, series_b.values)
             results[(source_a, source_b)] = {"correlation": correlation, "p_value": p_value}
 
         return results
-
-    def _compute_multivariate(self, data: dict[str, StreamSeries]):        
-        X = self._build_matrix(data)
-        correlation_matrix, p_values = pearsonr(X)
-
-        return correlation_matrix, p_values
-
-    def _build_matrix(self, data: dict[str, StreamSeries]) -> np.array:
-            rows = []
-    
-            for series in data.values():
-                rows.append(series.values)
-    
-            return np.array(rows).T

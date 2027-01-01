@@ -64,9 +64,4 @@ class SpearmanCorrelation(RelationshipMeasure):
         return correlation_matrix, p_values
 
     def _build_matrix(self, data: dict[str, StreamSeries]) -> np.array:
-        rows = []
-
-        for series in data.values():
-            rows.append(series.values)
-
-        return np.array(rows).T
+        return np.column_stack([s.values for s in data.values()])
